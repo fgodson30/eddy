@@ -1,0 +1,59 @@
+{% extends "account/base.html" %}
+
+{% load i18n static %}
+{% load crispy_forms_tags widget_tweaks %}
+
+{% block head_title %}
+{% translate "Edward Donohue Community - Signup" %}
+{% endblock head_title %}
+
+{% block nav %}
+{% endblock nav %}
+
+{% block footer %}
+{% endblock footer %}
+
+{% block inner %}
+<div class="flex justify-center items-center px-4 w-screen min-h-screen">
+
+  <div class="space-y-8">
+    <a href="/"><img src="{% static 'images/logo.webp' %}" class="h-12" alt="logo"></a>
+
+    <div class="w-full max-w-md bg-white shadow-md overflow-hidden relative">
+
+      <div class="w-full py-3 bg-primary text-white px-4">
+        <h1 class="font-bold text-xl text-center">{% translate "Edward Donohue Community" %}</h1>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-base font-thin text-font/40">
+          {% blocktranslate %}
+          Already have an account? Then please <a href="{{ login_url }}" class="text-primary font-semibold">sign in</a>.
+          {% endblocktranslate %}
+        </p>
+        <form class="space-y-4" id="signup_form" method="post" action="{% url 'account_signup' %}">
+          {% csrf_token %}
+
+          <div>
+            {% render_field form.email class="form-control w-full placeholder:text-font/40" %}
+          </div>
+          <div>
+            {% render_field form.password1 class="form-control w-full placeholder:text-font/40" %}
+          </div>
+          <div>
+            {% render_field form.password2 class="form-control w-full placeholder:text-font/40" %}
+          </div>
+
+          {% if redirect_field_value %}
+          <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+          {% endif %}
+          <button class="bg-primary font-semibold text-white py-2 px-6 hover:bg-primarydark duration-300" type="submit">{% translate "Join Now" %}</button>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock inner %}

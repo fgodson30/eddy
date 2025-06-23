@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="18px" height="24px" viewBox="0 0 18 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Styles" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="StyleGuide" transform="translate(-208.000000, -5023.000000)">
+            <g id="Icons" transform="translate(100.000000, 4947.000000)">
+                <g id="Elements/Icons/Mappin" transform="translate(105.000000, 76.000000)">
+                    <ellipse id="Oval" fill="#FFFFFF" cx="11.5" cy="8.64" rx="4.12857143" ry="4.08"></ellipse>
+                    <g id="location" stroke-width="1" transform="translate(3.000000, 0.000000)" fill="#008A00">
+                        <path d="M8.58947368,13.0736842 C6.31578947,13.0736842 4.48421053,11.2421053 4.48421053,8.96842105 C4.48421053,6.69473684 6.31578947,4.86315789 8.58947368,4.86315789 C10.8631579,4.86315789 12.6947368,6.69473684 12.6947368,8.96842105 C12.6947368,11.2421053 10.8631579,13.0736842 8.58947368,13.0736842 Z M8.58947368,24 C8.58947368,24 17.1789474,13.3263158 17.1789474,8.58947368 C17.1157895,3.85263158 13.3263158,0 8.58947368,0 C3.85263158,0 0,3.85263158 0,8.58947368 C0,13.3263158 8.52631579,24 8.58947368,24 L8.58947368,24 Z" id="Shape" fill-rule="nonzero"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

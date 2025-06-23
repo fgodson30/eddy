@@ -1,0 +1,14 @@
+<header class="w-screen hidden xl:block bg-primary text-white py-2 px-4 md:px-0">
+  <div class="md:container md:px-44 w-full flex items-center space-x-8 mx-auto font-extralight text-sm">
+    <a href="https://www.td.com/us/en/personal-banking/" class="block">Personal</a>
+    <a href="https://www.td.com/us/en/small-business/" class="block">Small Business</a>
+    <a href="https://www.td.com/us/en/commercial-banking/" class="block">Commercial</a>
+    <a href="https://www.td.com/us/en/investing/" class="font-extrabold block">Investing & Wealth</a>
+  </div>
+</header>
+{% include "snippets/nav_widgets/navbar.html" %}
+
+{% if not request.path|lower|slice:":7" == '/users/'|lower %}
+{% include "snippets/nav_widgets/breadcrumb.html" %}
+{% endif %}
+

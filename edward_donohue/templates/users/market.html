@@ -1,0 +1,218 @@
+{% extends "dashboard.html" %}
+
+{% load static %}
+
+{% block title %}
+Market Analysis Tools
+{% endblock title %}
+
+{% block content %}
+<div class="bg-primary w-full text-font rounded-t-lg">
+  <div class=" text-white py-6 px-4 h-full md:px-8 md:mx-auto md:container relative space-y-4">
+    <strong class="text-xl font-semibold">Market Analysis Tools</strong>
+  </div>
+</div>
+
+<div class="h-24 md:mx-auto md:container">
+      <!-- TradingView Widget BEGIN -->
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+          {
+            "symbols": [
+            {
+              "proName": "FOREXCOM:SPXUSD",
+              "title": "S&P 500"
+            },
+            {
+              "proName": "FOREXCOM:NSXUSD",
+              "title": "US 100"
+            },
+            {
+              "proName": "FX_IDC:EURUSD",
+              "title": "EUR to USD"
+            },
+            {
+              "proName": "BITSTAMP:BTCUSD",
+              "title": "Bitcoin"
+            },
+            {
+              "proName": "BITSTAMP:ETHUSD",
+              "title": "Ethereum"
+            },
+            {
+              "description": "USD to JPY",
+              "proName": "FX:USDJPY"
+            },
+            {
+              "description": "AUD to USD",
+              "proName": "OANDA:AUDUSD"
+            },
+            {
+              "description": "GBP to JPY",
+              "proName": "OANDA:GBPJPY"
+            },
+            {
+              "description": "CHF to JPY",
+              "proName": "FX:CHFJPY"
+            }
+          ],
+          "showSymbolLogo": true,
+          "colorTheme": "light",
+          "isTransparent": false,
+          "displayMode": "adaptive",
+          "locale": "en"
+        }
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+
+</div>
+
+<div class="w-full h-[80%]">
+  <div class="py-3 h-full md:mx-auto md:container relative space-y-4">
+    <strong class="flex text-sm text-font/40 font-semibold">Top Market Overview</strong>
+
+    <!-- TradingView Widget BEGIN -->
+    <div class="tradingview-widget-container bg-white p-4 rounded-lg shadow-lg">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+      {
+      "symbols": [
+        [
+          "Apple",
+          "AAPL|1D"
+        ],
+        [
+          "Google",
+          "GOOGL|1D"
+        ],
+        [
+          "Microsoft",
+          "MSFT|1D"
+        ],
+        [
+          "FX:EURUSD|1D"
+        ],
+        [
+          "NASDAQ:TSLA|1D"
+        ],
+        [
+          "NASDAQ:AMZN|1D"
+        ],
+        [
+          "NASDAQ:NFLX|1D"
+        ],
+        [
+          "NASDAQ:META|1D"
+        ],
+        [
+          "NYSE:BAC|1D"
+        ]
+      ],
+      "chartOnly": false,
+      "width": "100%",
+      "height": "100%",
+      "locale": "en",
+      "colorTheme": "light",
+      "autosize": true,
+      "showVolume": true,
+      "showMA": true,
+      "hideDateRanges": false,
+      "hideMarketStatus": false,
+      "hideSymbolLogo": false,
+      "scalePosition": "right",
+      "scaleMode": "Normal",
+      "fontFamily": "-apple-system, BlinkMacSystemFont, Trebuchet MS, Roboto, Ubuntu, sans-serif",
+      "fontSize": "10",
+      "noTimeScale": false,
+      "valuesTracking": "1",
+      "changeMode": "price-and-percent",
+      "chartType": "area",
+      "maLineColor": "#2962FF",
+      "maLineWidth": 1,
+      "maLength": 9,
+      "gridLineColor": "rgba(178, 181, 190, 0.06)",
+      "backgroundColor": "rgba(255, 255, 255, 1)",
+      "widgetFontColor": "rgba(67, 70, 81, 1)",
+      "lineWidth": 2,
+      "lineType": 0,
+      "dateRanges": [
+        "1d|1",
+        "1m|30",
+        "3m|60",
+        "12m|1D",
+        "60m|1W",
+        "all|1M"
+      ]
+    }
+      </script>
+    </div>
+    <!-- TradingView Widget END -->
+  </div>
+</div>
+
+<div class="w-full h-[85%] py-8">
+  <div class=" py-3 h-[85%] md:mx-auto md:container relative space-y-4">
+    <strong class="flex text-sm text-font/40 font-semibold">Top Gainers and Active Markets</strong>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 h-full">
+      <!-- TradingView Widget BEGIN -->
+      <div class="tradingview-widget-container col-span-2 h-[520px] md:h-full bg-white p-4 rounded-lg shadow-lg" >
+        <div id="tradingview_ca6b0" class="h-full w-full"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+        <script type="text/javascript">
+          new TradingView.widget(
+            {
+              "autosize": true,
+              "symbol": "FX:EURUSD",
+              "interval": "15",
+              "timezone": "Etc/UTC",
+              "theme": "light",
+              "style": "1",
+              "locale": "en",
+              "toolbar_bg": "#f1f3f6",
+              "enable_publishing": false,
+              "backgroundColor": "rgba(255, 255, 255, 1)",
+              "gridColor": "rgba(66, 66, 66, 0.06)",
+              "allow_symbol_change": true,
+              "container_id": "tradingview_ca6b0"
+            }
+          );
+        </script>
+      </div>
+      <!-- TradingView Widget END -->
+
+      <!-- TradingView Widget BEGIN -->
+      <div class="tradingview-widget-container h-full bg-white p-4 rounded-lg shadow-lg">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>
+          {
+            "colorTheme": "light",
+            "dateRange": "12M",
+            "exchange": "US",
+            "showChart": true,
+            "locale": "en",
+            "width": "100%",
+            "height": "100%",
+            "largeChartUrl": "",
+            "isTransparent": false,
+            "showSymbolLogo": false,
+            "showFloatingTooltip": false,
+            "plotLineColorGrowing": "rgba(41, 98, 255, 1)",
+            "plotLineColorFalling": "rgba(41, 98, 255, 1)",
+            "gridLineColor": "rgba(240, 243, 250, 0)",
+            "scaleFontColor": "rgba(106, 109, 120, 1)",
+            "belowLineFillColorGrowing": "rgba(41, 98, 255, 0.12)",
+            "belowLineFillColorFalling": "rgba(41, 98, 255, 0.12)",
+            "belowLineFillColorGrowingBottom": "rgba(41, 98, 255, 0)",
+            "belowLineFillColorFallingBottom": "rgba(41, 98, 255, 0)",
+            "symbolActiveColor": "rgba(41, 98, 255, 0.12)"
+          }
+        </script>
+      </div>
+      <!-- TradingView Widget END -->
+    </div>
+
+  </div>
+</div>
+{% endblock content %}

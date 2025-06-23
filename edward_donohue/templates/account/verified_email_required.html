@@ -1,0 +1,47 @@
+{% extends "account/base.html" %}
+
+{% load i18n static %}
+
+{% block nav %}
+{% endblock nav %}
+
+{% block footer %}
+{% endblock footer %}
+
+{% block head_title %}
+  {% translate "Verify Your E-mail Address" %}
+{% endblock head_title %}
+
+{% block inner %}
+<div class="flex justify-center items-center px-4 w-screen min-h-screen">
+  <div class="space-y-8">
+    <a href="/"><img src="{% static 'images/logo.webp' %}" class="h-12" alt="logo"></a>
+
+    <div class="w-full max-w-md bg-white shadow-md overflow-hidden relative">
+
+      <div class="w-full py-3 bg-primary text-white px-4">
+        <h1 class="font-bold text-xl text-center">{% translate "Verify Email" %}</h1>
+      </div>
+
+      <div class="space-y-6 p-6">
+        {% url 'account_email' as email_url %}
+        <p class="text-font/40 font-thin">
+          {% blocktranslate %}This part of the site requires us to verify that
+      you are who you claim to be. For this purpose, we require that you
+      verify ownership of your e-mail address. {% endblocktranslate %}
+        </p>
+        <p class="text-font/40 font-thin">
+          {% blocktranslate %}We have sent an e-mail to you for
+      verification. Please click on the link inside this e-mail. Please
+      contact us if you do not receive it within a few minutes.{% endblocktranslate %}
+        </p>
+        <p class="text-font/40 font-thin">
+          {% blocktranslate %}<strong>Note:</strong> you can still <a class="text-primary font-thin" href="{{ email_url }}">change your e-mail address</a>.{% endblocktranslate %}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock inner %}

@@ -1,0 +1,189 @@
+{% load static i18n %}
+{% load render_bundle from webpack_loader %}
+
+<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}" class="w-screen h-screen overflow-hidden">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>
+    {% block title %}
+    Edward Donohue
+    {% endblock title %}
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Private Client Relationship Manager offering private banking, lending, investment management, trust and estate planning services to high net worth individuals and institutional clients in his market" />
+  <meta name="author" content="edward donohue" />
+  <link rel="icon" href="{% static 'images/favicons/favicon.ico' %}" />
+  <link href="https://fonts.cdnfonts.com/css/graphik-trial" rel="stylesheet">
+
+  {% block css %}
+  <!-- Your stuff: Third-party CSS libraries go here -->
+  <!-- This file stores project-specific CSS -->
+
+  {% render_bundle 'project' 'css' is_preload=True %}
+  {% render_bundle 'vendors' 'js' is_preload=True %}
+  {% render_bundle 'project' 'js' is_preload=True %}
+
+  {% render_bundle 'project' 'css' %}
+
+
+  {% endblock css %}
+  <!-- Le javascript
+    ================================================== -->
+  {# Placed at the top of the document so pages load faster with defer #}
+  <!-- <script src="https://unpkg.com/htmx.org@1.9.3/dist/htmx.js"></script> -->
+
+  {% block javascript %}
+
+
+  <!-- Vendor dependencies bundled as one file -->
+  {% render_bundle 'vendors' 'js' attrs='defer' %}
+
+
+  <!-- place project specific Javascript in this file -->
+
+
+  {% render_bundle 'project' 'js' attrs='defer' %}
+
+
+  {% endblock javascript %}
+</head>
+
+<body hx-header="{'X-CSRFToken':'{{csrf_token}}'}" x-data="GlobalFunction" class="flex items-center relative overflow-hidden max-w-[100vw] w-screen h-screen bg-white text-font font-graphik font-thin scrollbar-thin scrollbar-track-transparent scrollbar-thumb-font">
+
+  <aside :class="{'w-0 overflow-hidden':!openUserMenu, 'md:w-1/4 xl:w-1/6 w-3/4 overflow-x-hidden overflow-y-auto p-4': openUserMenu}" class="w-0 duration-500 ease-in-out overflow-x-hidden overflow-y-auto space-y-4 h-screen flex-col flex justify-between">
+    <div class="flex-col space-y-8">
+      <div class="space-y-4">
+        <a href="/">
+          <img src="{% static 'images/logo.webp' %}" alt="logo" class="h-8 xl:h-12">
+        </a>
+        <button class="bg-primary text-white py-2 px-auto w-full rounded-md">
+          Request Report
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <span class="block text-font/40 text-xs font-semibold">General</span>
+        <a href="/" class="py-2 px-3 hover:bg-primary/20 text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
+
+          <span class="block">Edward</span>
+        </a>
+
+        <a href="{% url 'users:market' %}" class="py-2 px-3 hover:bg-primary/20 {% if request.path == '/users/market-analysis/' %}bg-primary/20{% endif %} text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+          </svg>
+
+
+          <span class="block">Market</span>
+        </a>
+
+        {% url 'users:detail' request.user.id as useraccount %}
+        <a href="{% url 'users:detail' request.user.id %}" class="{% if request.path == useraccount %}bg-primary/20{% endif %} py-2 px-3 hover:bg-primary/20 text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+
+          <span class="block">Dashboard</span>
+        </a>
+
+        <a href="{% url 'users:pools' %}" class="{% if request.path == '/users/investment-pools/' %}bg-primary/20{% endif %} py-2 px-3 hover:bg-primary/20 text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+          </svg>
+
+          <span class="block">Pools</span>
+        </a>
+
+        <!-- <a href="" class="py-2 px-3 hover:bg-primary/20 text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+          </svg>
+
+          <span class="block">Wallet</span>
+        </a>-->
+      </div>
+    </div>
+
+    <div class="space-y-8">
+      <div class="space-y-3">
+        <a href="" class="py-2 px-3 hover:bg-primary/20 text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.712 4.33a9.027 9.027 0 011.652 1.306c.51.51.944 1.064 1.306 1.652M16.712 4.33l-3.448 4.138m3.448-4.138a9.014 9.014 0 00-9.424 0M19.67 7.288l-4.138 3.448m4.138-3.448a9.014 9.014 0 010 9.424m-4.138-5.976a3.736 3.736 0 00-.88-1.388 3.737 3.737 0 00-1.388-.88m2.268 2.268a3.765 3.765 0 010 2.528m-2.268-4.796a3.765 3.765 0 00-2.528 0m4.796 4.796c-.181.506-.475.982-.88 1.388a3.736 3.736 0 01-1.388.88m2.268-2.268l4.138 3.448m0 0a9.027 9.027 0 01-1.306 1.652c-.51.51-1.064.944-1.652 1.306m0 0l-3.448-4.138m3.448 4.138a9.014 9.014 0 01-9.424 0m5.976-4.138a3.765 3.765 0 01-2.528 0m0 0a3.736 3.736 0 01-1.388-.88 3.737 3.737 0 01-.88-1.388m2.268 2.268L7.288 19.67m0 0a9.024 9.024 0 01-1.652-1.306 9.027 9.027 0 01-1.306-1.652m0 0l4.138-3.448M4.33 16.712a9.014 9.014 0 010-9.424m4.138 5.976a3.765 3.765 0 010-2.528m0 0c.181-.506.475-.982.88-1.388a3.736 3.736 0 011.388-.88m-2.268 2.268L4.33 7.288m6.406 1.18L7.288 4.33m0 0a9.024 9.024 0 00-1.652 1.306A9.025 9.025 0 004.33 7.288" />
+          </svg>
+
+          <span class="block">Help</span>
+        </a>
+        <!-- <a href="{% url 'users:update' %}" class="py-2 px-3 hover:bg-primary/20 text-primary font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+
+          <span class="block">Settings</span>
+        </a> -->
+
+      </div>
+
+      <div class="relative">
+        <a href="{% url 'account_logout' %}"  class="z-10 py-2 px-3 hover:bg-primary/20 text-red-800 font-thin text-base flex items-center space-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+            <path fill-rule="evenodd" d="M7.5 3.75A1.5 1.5 0 006 5.25v13.5a1.5 1.5 0 001.5 1.5h6a1.5 1.5 0 001.5-1.5V15a.75.75 0 011.5 0v3.75a3 3 0 01-3 3h-6a3 3 0 01-3-3V5.25a3 3 0 013-3h6a3 3 0 013 3V9A.75.75 0 0115 9V5.25a1.5 1.5 0 00-1.5-1.5h-6zm10.72 4.72a.75.75 0 011.06 0l3 3a.75.75 0 010 1.06l-3 3a.75.75 0 11-1.06-1.06l1.72-1.72H9a.75.75 0 010-1.5h10.94l-1.72-1.72a.75.75 0 010-1.06z" clip-rule="evenodd" />
+          </svg>
+
+          <div class="flex-col w-full text-left">
+            <span class="text-xs text-red-800 font-semibold">LOGOUT</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </aside>
+
+
+
+  <main @click="openUserMenu=false" :class="{'w-screen px-4 xl:px-24 h-screen overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary py-4 bg-font/10':!openUserMenu, 'max-h-[calc(100vh_-_32px)] h-[calc(100vh_-_32px)] my-auto -mr-[75%] md:mr-4 w-full md:w-3/4 xl:w-5/6 rounded-lg bg-font/10 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary overflow-y-auto': openUserMenu}" class="w-screen h-screen overflow-y-auto overflow-x-visible relative duration-500 ease-in-out">
+    {% block content %}
+    <p>Use this document as a way to quick start any new project.</p>
+    {% endblock content %}
+  </main>
+
+
+  <button @click="toggleUserMenu" class="bg-font text-white absolute py-2 px-4 duration-500 ease-in-out" :class="{'left-[75%] md:left-[25%] xl:left-[17%] -ml-8 md:-ml-8 md:bottom-auto md:top-6 bottom-28 top-auto':openUserMenu, 'left-0 md:bottom-auto md:top-6 bottom-28 top-auto':!openUserMenu}">
+    <svg  x-cloak x-show="!openUserMenu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+    </svg>
+    <svg  x-cloak x-show="openUserMenu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+    </svg>
+  </button>
+
+  <!-- modal -->
+  {% block modal %}
+  {% endblock modal %}
+
+
+
+  <!-- extra javascript -->
+  {% block inline_javascript %}
+  {% comment %}
+  Script tags with only code, no src (defer by default). To run
+  with a "defer" so that you run inline code:
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      /* Run whatever you want */
+    });
+  </script>
+  {% endcomment %}
+  {% endblock inline_javascript %}
+</body>
+
+</html>

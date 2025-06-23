@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=edward_donohue
+POSTGRES_USER=NVQweGrLZuDJYNOgMgzaOKdrWAaZLxaf
+POSTGRES_PASSWORD=0DEPVf9vuSDSlq66ElwIEjt8w6WLGJbS88y6g0UUl27NjwOS8NjLt2nUscAxryrG

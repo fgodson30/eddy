@@ -1,0 +1,12 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+// project specific CSS goes here
+html {
+  scroll-behavior: smooth;
+}
+
+[x-cloak] {
+  display: none;
+}

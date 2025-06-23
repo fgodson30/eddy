@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="11px" height="24px" viewBox="0 0 11 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="Styles" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="StyleGuide" transform="translate(-415.000000, -5025.000000)">
+            <g id="Icons" transform="translate(100.000000, 4947.000000)">
+                <g id="02-Elements/Icons/Social/Facebook-🔗" transform="translate(308.000000, 78.000000)">
+                    <g id="📐-Spacers/▫️Spacer">
+                        <rect id="Padding" x="0" y="0" width="24" height="24"></rect>
+                    </g>
+                    <path d="M9.29393963,24 L13.8795809,24 L13.8795809,12.0058667 L17.3196511,12.0058667 L18,8.25813333 L13.8795809,8.25813333 L13.8795809,5.5424 C13.8795809,4.66693333 14.4740469,3.74773333 15.3236439,3.74773333 L17.6654205,3.74773333 L17.6654205,0 L14.7954782,0 L14.7954782,0.0168 C10.3049516,0.172 9.38234023,2.64853333 9.30233209,5.24986667 L9.29393963,5.24986667 L9.29393963,8.25813333 L7,8.25813333 L7,12.0058667 L9.29393963,12.0058667 L9.29393963,24 Z" id="Facebook" fill="#FFFFFF" fill-rule="evenodd"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
